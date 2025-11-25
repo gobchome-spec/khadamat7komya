@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>الموسوعة الرقمية الشاملة - Amir Lamay</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f0f2f5;
+            --surface: #ffffff;
+            --primary: #1e3a8a;
+            --accent: #f59e0b;
+            --text-main: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            /* Brand Colors */
+            --vf: #e60000; --og: #ff7900; --et: #9cc900; --we: #5c2d91;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg); color: var(--text-main); padding-bottom: 70px; }
+
+        /* --- Header & Date --- */
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+            color: white; padding: 25px; text-align: center;
+            border-radius: 0 0 30px 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        h1 { font-weight: 900; margin: 0; font-size: 1.6rem; letter-spacing: 1px; }
+        .date-badge {
+            background: rgba(255,255,255,0.15); padding: 5px 15px; border-radius: 20px;
+            font-size: 0.85rem; margin-top: 10px; display: inline-block; backdrop-filter: blur(5px);
+        }
+
+        /* --- Navigation --- */
+        .nav-wrapper {
+            display: flex; gap: 10px; overflow-x: auto; padding: 20px 15px;
+            margin-top: -30px; position: relative; z-index: 1001; scrollbar-width: none;
+        }
+        .nav-wrapper::-webkit-scrollbar { display: none; }
+        
+        .nav-btn {
+            flex: 0 0 auto; background: var(--surface); color: var(--text-light);
+            padding: 12px 25px; border-radius: 15px; border: 1px solid var(--border);
+            font-weight: 700; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); display: flex; align-items: center; gap: 8px;
+        }
+        .nav-btn.active {
+            background: var(--primary); color: white; border-color: var(--primary);
+            transform: translateY(-5px); box-shadow: 0 10px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        /* --- Main Layout --- */
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 15px; }
+        .section { display: none; animation: slideUp 0.4s ease-out; }
+        .section.active { display: block; }
+        @keyframes slideUp { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+
+        /* --- Cards & Inputs --- */
+        .card {
+            background: var(--surface); border-radius: 20px; padding: 20px;
+            box-shadow: var(--shadow); margin-bottom: 20px; border: 1px solid var(--border);
+        }
+        .card-title {
+            font-size: 1.2rem; font-weight: 800; color: var(--primary);
+            margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #f1f5f9;
+        }
+        
+        input, select {
+            width: 100%; padding: 15px; border-radius: 12px; border: 2px solid var(--border);
+            background: #f8fafc; font-size: 1rem; margin-bottom: 15px; outline: none; transition: 0.3s;
+        }
+        input:focus, select:focus { border-color: var(--primary); background: white; }
+
+        /* --- Government Section --- */
+        .gov-categories { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 15px; }
+        .cat-tag {
+            padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; cursor: pointer;
+            background: #e2e8f0; font-weight: 600; transition: 0.2s;
+        }
+        .cat-tag.active { background: var(--primary); color: white; }
+        
+        .gov-item { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; background: white; }
+        .gov-header {
+            padding: 15px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            font-weight: 700; transition: 0.2s;
+        }
+        .gov-header:hover { background: #f8fafc; }
+        .gov-body {
+            padding: 20px; display: none; border-top: 1px solid var(--border);
+            background: #f8fafc; color: #334155; line-height: 1.8; font-size: 0.95rem;
+        }
+        .badge { font-size: 0.7rem; padding: 2px 8px; border-radius: 4px; color: white; margin-left: 8px; }
+        .b-civ { background: #0ea5e9; } .b-mil { background: #15803d; } .b-gen { background: #f59e0b; }
+
+        /* --- Network Section --- */
+        .net-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
+        .net-tab-btn {
+            height: 50px; border: none; border-radius: 12px; color: white; font-weight: 800;
+            cursor: pointer; opacity: 0.5; transition: 0.3s; font-size: 1rem;
+        }
+        .net-tab-btn.active { opacity: 1; transform: scale(1.05); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        
+        .pkg-card {
+            border: 1px solid var(--border); background: #fff; padding: 15px;
+            border-radius: 12px; margin-bottom: 10px; position: relative; overflow: hidden;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .pkg-card::before { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 6px; }
+        .pkg-price { font-weight: 900; font-size: 1.1rem; }
+        
+        /* Theme Specifics */
+        .vf-theme .pkg-card::before { background: var(--vf); } .vf-theme .pkg-price { color: var(--vf); }
+        .og-theme .pkg-card::before { background: var(--og); } .og-theme .pkg-price { color: var(--og); }
+        .et-theme .pkg-card::before { background: var(--et); } .et-theme .pkg-price { color: var(--et); }
+        .we-theme .pkg-card::before { background: var(--we); } .we-theme .pkg-price { color: var(--we); }
+
+        /* --- Hardware Test --- */
+        .grid-tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 15px; }
+        .tool-btn {
+            background: white; border: 1px solid var(--border); padding: 20px; border-radius: 15px;
+            text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center;
+            gap: 10px; transition: 0.2s; font-weight: 700; font-size: 0.9rem; color: var(--text-main);
+        }
+        .tool-btn:active { transform: scale(0.95); background: #f1f5f9; }
+        .tool-icon { font-size: 2rem; }
+
+        /* --- Stores --- */
+        .store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; }
+        .store-link {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 20px; background: white; border: 1px solid var(--border); border-radius: 15px;
+            text-decoration: none; color: var(--text-main); font-weight: 700; transition: 0.3s;
+        }
+        .store-link:hover { border-color: var(--primary); transform: translateY(-3px); box-shadow: var(--shadow); }
+
+        /* --- Footer --- */
+        footer { margin-top: 50px; text-align: center; font-size: 0.9rem; border-top: 1px solid var(--border); padding-top: 20px; }
+        .sig { font-family: monospace; font-size: 1.1rem; color: var(--primary); font-weight: bold; margin-top: 5px; display: block; }
+
+        /* --- Overlays --- */
+        #testOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999; display: none; }
+        .console {
+            background: #1e1e1e; color: #00ff00; font-family: 'Courier New', monospace; padding: 15px;
+            border-radius: 10px; height: 150px; overflow-y: auto; margin-top: 15px; font-size: 0.8rem; display: none; direction: ltr; text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>الموسوعة الرقمية الشاملة</h1>
+        <div class="date-badge" id="dateDisplay">جاري الاتصال بالسيرفر...</div>
+    </header>
+
+    <div class="nav-wrapper">
+        <div class="nav-btn active" onclick="nav('gov')">🏛️ الدليل الحكومي</div>
+        <div class="nav-btn" onclick="nav('net')">📶 خدمات الشبكات</div>
+        <div class="nav-btn" onclick="nav('hw')">🛠️ فحص الهاتف</div>
+        <div class="nav-btn" onclick="nav('shop')">🛒 المتاجر</div>
+    </div>
+
+    <div class="container">
+
+        <div id="gov" class="section active">
+            <div class="card">
+                <div class="card-title">قاعدة البيانات الحكومية الموحدة</div>
+                <input type="text" id="govSearch" placeholder="ابحث عن الخدمة (بطاقة، جواز، تجنيد، تموين، شهر عقاري)..." onkeyup="filterGov()">
+                
+                <div class="gov-categories">
+                    <span class="cat-tag active" onclick="filterGovCat('all', this)">الكل</span>
+                    <span class="cat-tag" onclick="filterGovCat('مدني', this)">أحوال مدنية</span>
+                    <span class="cat-tag" onclick="filterGovCat('عسكري', this)">تجنيد</span>
+                    <span class="cat-tag" onclick="filterGovCat('مرور', this)">مرور</span>
+                    <span class="cat-tag" onclick="filterGovCat('محاكم', this)">محاكم وأسرة</span>
+                    <span class="cat-tag" onclick="filterGovCat('مرافق', this)">مرافق وإسكان</span>
+                    <span class="cat-tag" onclick="filterGovCat('ضرائب', this)">ضرائب وتجارة</span>
+                    <span class="cat-tag" onclick="filterGovCat('تعليم', this)">تعليم</span>
+                </div>
+
+                <div id="govList">
+                    </div>
+            </div>
+        </div>
+
+        <div id="net" class="section">
+            <div class="card">
+                <div class="card-title">مركز خدمات المحمول</div>
+                
+                <div class="net-tabs">
+                    <button class="net-tab-btn active" style="background:var(--vf)" onclick="setNet('vf')">VF</button>
+                    <button class="net-tab-btn" style="background:var(--og)" onclick="setNet('og')">OG</button>
+                    <button class="net-tab-btn" style="background:var(--et)" onclick="setNet('et')">ET</button>
+                    <button class="net-tab-btn" style="background:var(--we)" onclick="setNet('we')">WE</button>
+                </div>
+
+                <div id="netContent" class="vf-theme">
+                    <select id="netServiceType" onchange="renderNetData()">
+                        <option value="codes">أكواد الخدمات المختصرة (USSD)</option>
+                        <option value="inet">باقات الإنترنت</option>
+                        <option value="calls">باقات المكالمات / الأنظمة</option>
+                    </select>
+                    
+                    <select id="pkgFilter" style="display:none;" onchange="filterPkg()">
+                        <option value="all">كل الأنظمة</option>
+                    </select>
+
+                    <div id="netDataList"></div>
+
+                    <div style="margin-top:20px; padding:15px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; text-align:center;">
+                        <strong>كود السيريال (IMEI) لجميع الأجهزة:</strong>
+                        <div style="font-size:1.8rem; font-family:monospace; margin-top:5px; color:#15803d; direction:ltr;">*#06#</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="hw" class="section">
+            <div class="card">
+                <div class="card-title">مختبر الهاردوير الشامل</div>
+                <div class="grid-tools">
+                    <div class="tool-btn" onclick="testScreen()"><span class="tool-icon">🎨</span><span>ألوان الشاشة</span></div>
+                    <div class="tool-btn" onclick="testTouch()"><span class="tool-icon">👆</span><span>حساسية اللمس</span></div>
+                    <div class="tool-btn" onclick="testAudio()"><span class="tool-icon">🔊</span><span>السماعات</span></div>
+                    <div class="tool-btn" onclick="testVibrate()"><span class="tool-icon">📳</span><span>الاهتزاز</span></div>
+                    <div class="tool-btn" onclick="testSensors()"><span class="tool-icon">🧭</span><span>المستشعرات</span></div>
+                    <div class="tool-btn" onclick="testCamera()"><span class="tool-icon">📷</span><span>الكاميرا</span></div>
+                    <div class="tool-btn" onclick="testBattery()"><span class="tool-icon">🔋</span><span>البطارية</span></div>
+                    <div class="tool-btn" onclick="deviceInfo()"><span class="tool-icon">ℹ️</span><span>بيانات الجهاز</span></div>
+                </div>
+                <div id="testConsole" class="console"></div>
+            </div>
+        </div>
+
+        <div id="shop" class="section">
+            <div class="card">
+                <div class="card-title">بوابات الشراء الموثوقة</div>
+                <div class="store-grid">
+                    <a href="https://www.amazon.eg/s?k=mobile+phones" target="_blank" class="store-link">🛒 Amazon</a>
+                    <a href="https://www.noon.com/egypt-en/electronics-and-mobiles/" target="_blank" class="store-link">🟡 Noon</a>
+                    <a href="https://www.jumia.com.eg/mobile-phones/" target="_blank" class="store-link">🛍️ Jumia</a>
+                    <a href="https://dream2000.com/" target="_blank" class="store-link">📱 Dream 2000</a>
+                    <a href="https://2b.com.eg/" target="_blank" class="store-link">💻 2B Computer</a>
+                    <a href="https://www.rayashop.com/" target="_blank" class="store-link">®️ Raya Shop</a>
+                    <a href="https://dubiphone.com/" target="_blank" class="store-link">🔵 Dubi Phone</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div>تمت البرمجة بأحدث التقنيات</div>
+        <span class="sig">مع تحيات المبرمج أمير لمعي (Amir Lamay)</span>
+    </footer>
+
+    <div id="testOverlay"></div>
+
+    <script>
+        // ================= 1. النظام والتاريخ =================
+        function updateTime() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute:'2-digit' };
+            document.getElementById('dateDisplay').innerText = now.toLocaleDateString('ar-EG', options);
+        }
+        setInterval(updateTime, 1000); updateTime();
+
+        function nav(id) {
+            document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // ================= 2. قاعدة بيانات الدليل الحكومي (عينة ضخمة ومقسمة) =================
+        const govDB = [
+            // --- أحوال مدنية ---
+            {c:"مدني", t:"بطاقة رقم قومي (أول مرة)", d:"1. استمارة من السجل المدني.<br>2. شهادة ميلاد كمبيوتر.<br>3. ضامن درجة أولى.<br>4. إثبات مهنة (ختم جهة العمل) أو مؤهل.<br>5. إيصال مرافق لإثبات السكن."},
+            {c:"مدني", t:"تجديد البطاقة الشخصية", d:"1. الاستمارة.<br>2. البطاقة القديمة.<br>3. التصوير بالسجل.<br>4. مستندات لأي تغيير (زواج/طلاق/مؤهل)."},
+            {c:"مدني", t:"بدل فاقد بطاقة", d:"1. شراء استمارة بدل فاقد.<br>2. إثبات شخصية آخر (جواز سفر/رخصة).<br>3. محضر فقد (اختياري)."},
+            {c:"مدني", t:"شهادة ميلاد كمبيوتر", d:"1. اسم الشخص وتاريخ الميلاد واسم الأم.<br>2. بطاقة طالب الخدمة (قريب درجة أولى)."},
+            {c:"مدني", t:"قيد عائلي", d:"1. صور بطاقات الزوجين.<br>2. صور شهادات ميلاد الأبناء.<br>3. وثيقة الزواج.<br>4. شهادات ميلاد الزوجين."},
+            {c:"مدني", t:"وثيقة زواج", d:"1. بطاقات الزوجين.<br>2. 5 صور شخصية.<br>3. شهادة صحية مميكنة.<br>4. شهادات ميلاد.<br>5. وكيل الزوجة."},
+            {c:"مدني", t:"وثيقة طلاق", d:"1. بطاقات الزوجين.<br>2. قسيمة الزواج الأصلية.<br>3. حضور الزوجين أو وكيل في حالات معينة."},
+            
+            // --- مرور ---
+            {c:"مرور", t:"رخصة قيادة خاصة (جديدة)", d:"1. سن 18+.<br>2. كشف طبي (باطنة/رمد).<br>3. 4 صور.<br>4. المؤهل.<br>5. نموذج 256 واجتياز الاختبار."},
+            {c:"مرور", t:"تجديد رخصة القيادة", d:"1. شهادة براءة الذمة (المخالفات).<br>2. الكشف الطبي.<br>3. الرخصة القديمة.<br>4. البطاقة والصور."},
+            {c:"مرور", t:"ترخيص سيارة زيرو", d:"1. الإفراج الجمركي/الفاتورة.<br>2. التأمين الإجباري.<br>3. البطاقة.<br>4. فحص فني (للمطابقة).<br>5. طفاية ومثلث وحقيبة."},
+            {c:"مرور", t:"نقل ملكية سيارة", d:"1. عقد مسجل بالشهر العقاري.<br>2. شهادة بيانات (لو الرخصة منتهية).<br>3. الفحص الفني.<br>4. نقل القيد والتأمين."},
+            {c:"مرور", t:"شهادة بيانات", d:"1. طلب شهادة بيانات.<br>2. البطاقة والرخصة.<br>3. سداد الرسوم."},
+
+            // --- عسكري ---
+            {c:"عسكري", t:"شهادة الإعفاء النهائي", d:"1. القيد العائلي للأب.<br>2. شهادات ميلاد الأخوة.<br>3. فيش وتشبيه.<br>4. البطاقة.<br>5. كشف طبي."},
+            {c:"عسكري", t:"تصريح سفر", d:"1. شهادة المعاملة العسكرية.<br>2. البطاقة والجواز.<br>3. طلب تصريح سفر (إلكتروني أو تجنيد)."},
+            {c:"عسكري", t:"بدل فاقد شهادة جيش", d:"1. محضر فقد.<br>2. صورة البطاقة.<br>3. التوجه لمنطقة التجنيد."},
+            {c:"عسكري", t:"تأجيل دراسي (2 جند)", d:"1. بطاقة الطالب.<br>2. إثبات قيد من الكلية.<br>3. التوجه لمكتب الاتصال العسكري."},
+
+            // --- محاكم وأسرة ---
+            {c:"محاكم", t:"إعلام وراثة", d:"1. شهادة الوفاة.<br>2. طلب لرئيس المحكمة.<br>3. إعلان الورثة.<br>4. شهادات ميلاد الورثة.<br>5. شاهدين."},
+            {c:"محاكم", t:"دعوى صحة توقيع", d:"1. أصل العقد.<br>2. عريضة الدعوى.<br>3. صورة البطاقة.<br>4. دمغة محاماة."},
+            {c:"محاكم", t:"نفقة زوجية/صغار", d:"1. وثيقة الزواج.<br>2. شهادات ميلاد الصغار.<br>3. مفردات مرتب الزوج أو تحري مباحث."},
+
+            // --- شهر عقاري ---
+            {c:"محاكم", t:"توكيل عام قضايا", d:"1. بطاقة الرقم القومي سارية.<br>2. اسم المحامي وعنوانه.<br>3. الحضور شخصياً."},
+            {c:"محاكم", t:"توكيل بيع سيارة", d:"1. رخصة السيارة سارية أو شهادة بيانات.<br>2. بطاقة البائع والمشتري."},
+            {c:"محاكم", t:"إثبات تاريخ عقد إيجار", d:"1. أصل العقد.<br>2. بطاقة الحاضر.<br>3. رسم الإثبات."},
+
+            // --- مرافق ---
+            {c:"مرافق", t:"عداد كهرباء (تقديم)", d:"1. صورة البطاقة.<br>2. عقد الملكية/الإيجار.<br>3. موافقة الحي.<br>4. التقديم على المنصة الموحدة."},
+            {c:"مرافق", t:"الغاز الطبيعي", d:"1. عقد الشقة.<br>2. إيصال كهرباء حديث.<br>3. صورة البطاقة.<br>4. سداد المقايسة."},
+            {c:"مرافق", t:"نقل ملكية عداد", d:"1. تنازل موثق بالشهر العقاري.<br>2. آخر إيصال.<br>3. صورة بطاقة المالك الجديد."},
+
+            // --- ضرائب ---
+            {c:"ضرائب", t:"بطاقة ضريبية", d:"1. عقد الإيجار/الملكية (مثبت تاريخ).<br>2. إيصال كهرباء.<br>3. البطاقة الشخصية.<br>4. طلب استخراج."},
+            {c:"ضرائب", t:"سجل تجاري", d:"1. البطاقة الضريبية.<br>2. صحيفة حالة جنائية.<br>3. البطاقة الشخصية.<br>4. ترخيص مزاولة."},
+
+             // --- تعليم ---
+             {c:"تعليم", t:"استمارة الثانوية العامة", d:"1. 4 صور شخصية.<br>2. شهادة الميلاد.<br>3. إيصال المصروفات.<br>4. طابع دعم تعليم."},
+             {c:"تعليم", t:"بيان نجاح", d:"1. حوالة بريدية باسم المنطقة التعليمية.<br>2. صورة البطاقة.<br>3. تقديم الطلب بالإدارة."}
+        ];
+
+        function renderGov(data) {
+            const list = document.getElementById('govList');
+            list.innerHTML = '';
+            data.forEach(item => {
+                let badgeClass = '';
+                if(item.c === 'مدني') badgeClass = 'b-civ';
+                else if(item.c === 'عسكري') badgeClass = 'b-mil';
+                else badgeClass = 'b-gen';
+
+                list.innerHTML += `
+                <div class="gov-item">
+                    <div class="gov-header" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'block' ? 'none' : 'block'">
+                        <div><span class="badge ${badgeClass}">${item.c}</span> ${item.t}</div>
+                        <span>▼</span>
+                    </div>
+                    <div class="gov-body">${item.d}</div>
+                </div>`;
+            });
+        }
+        function filterGov() {
+            const q = document.getElementById('govSearch').value.toLowerCase();
+            renderGov(govDB.filter(i => i.t.includes(q) || i.d.includes(q)));
+        }
+        function filterGovCat(cat, btn) {
+            document.querySelectorAll('.cat-tag').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            if(cat === 'all') renderGov(govDB);
+            else renderGov(govDB.filter(i => i.c === cat));
+        }
+        renderGov(govDB);
+
+        // ================= 3. بيانات الشبكات (منظومة كاملة) =================
+        let curNet = 'vf';
+        const netDB = {
+            vf: {
+                codes: [
+                    ["خدمة العملاء","888"], ["شحن الرصيد","*858*Code#"], ["الرصيد","*868*1#"], ["تحويل رصيد","*868*2*Num*Amt#"], ["باقات النت","*2000#"], ["معرفة الرقم","*878#"], ["فودافون كاش","*9#"], ["سلفني","*3#"], ["إلغاء الكول تون","*055*0#"]
+                ],
+                inet: {
+                    "Extreme": [{n:"Extreme 150", p:"5 EGP", d:"150 MB"}, {n:"Extreme 500", p:"10 EGP", d:"500 MB"}, {n:"Extreme 1100", p:"20 EGP", d:"1100 MB"}],
+                    "Plus": [{n:"Plus 2000", p:"20 EGP", d:"2000 MB"}, {n:"Plus 6000", p:"60 EGP", d:"6000 MB"}]
+                },
+                calls: {
+                    "Flex": [{n:"Flex 45", p:"45 EGP", d:"2000 Flex"}, {n:"Flex 70", p:"70 EGP", d:"3500 Flex"}, {n:"Flex 100", p:"100 EGP", d:"5500 Flex"}, {n:"Flex 200", p:"200 EGP", d:"13000 Flex"}]
+                }
+            },
+            og: {
+                codes: [
+                    ["خدمة العملاء","110"], ["شحن الرصيد","#102*Code#"], ["الرصيد","#100#3#"], ["تحويل رصيد","#100*2#"], ["باقات النت","#100*4#"], ["معرفة الرقم","#119#"], ["أورنج كاش","#115#"], ["سلفني","#100*2#"], ["إلغاء الكول تون","Send UNSUB to 9999"]
+                ],
+                inet: {
+                    "GO": [{n:"GO 10", p:"10 EGP", d:"1000 MB"}, {n:"GO 40", p:"40 EGP", d:"4500 MB"}, {n:"GO 70", p:"70 EGP", d:"10000 MB"}, {n:"GO 120", p:"120 EGP", d:"20000 MB"}]
+                },
+                calls: {
+                    "FreeMax": [{n:"FreeMax 50", p:"50 EGP", d:"2200 Units"}, {n:"FreeMax 100", p:"100 EGP", d:"6000 Units"}, {n:"FreeMax 150", p:"150 EGP", d:"9600 Units"}],
+                    "Premier": [{n:"Premier 250", p:"250 EGP", d:"Unlimited Calls"}]
+                }
+            },
+            et: {
+                codes: [
+                    ["خدمة العملاء","333"], ["شحن الرصيد","*556*Code#"], ["الرصيد","*888#"], ["تحويل رصيد","*557*Num*Amt#"], ["باقات النت","*566#"], ["معرفة الرقم","*947#"], ["اتصالات كاش","*777#"], ["سلفني","*911#"], ["إلغاء الكول تون","*15*5#"]
+                ],
+                inet: {
+                    "Connect": [{n:"Connect 20", p:"20 EGP", d:"1500 MB"}, {n:"Connect 50", p:"50 EGP", d:"4000 MB"}, {n:"Connect 75", p:"75 EGP", d:"7500 MB"}]
+                },
+                calls: {
+                    "Hekaya": [{n:"Hekaya 30", p:"30 EGP", d:"1000 Mix"}, {n:"Hekaya 50", p:"50 EGP", d:"2000 Mix"}, {n:"Hekaya 80", p:"80 EGP", d:"4000 Mix"}],
+                    "Demagh Tany": [{n:"Custom Plan", p:"Variable", d:"Build your plan"}]
+                }
+            },
+            we: {
+                codes: [
+                    ["خدمة العملاء","111"], ["شحن الرصيد","*555*Code#"], ["الرصيد","*550#"], ["تحويل رصيد","*551*Num*Amt#"], ["باقات النت","*999#"], ["معرفة الرقم","*688#"], ["وي باي","*322#"], ["سلفني","*504#"]
+                ],
+                inet: {
+                    "Nitro": [{n:"Nitro 10", p:"10 EGP", d:"625 MB"}, {n:"Nitro 20", p:"20 EGP", d:"1375 MB"}, {n:"Nitro 40", p:"40 EGP", d:"3250 MB"}]
+                },
+                calls: {
+                    "Kix": [{n:"Kix 17", p:"17 EGP", d:"1000 Kix"}],
+                    "Tazbeet": [{n:"Tazbeet 25", p:"25 EGP", d:"2000 Units"}, {n:"Tazbeet 40", p:"40 EGP", d:"4000 Units"}]
+                }
+            }
+        };
+
+        function setNet(n) {
+            curNet = n;
+            document.getElementById('netContent').className = n + '-theme';
+            document.querySelectorAll('.net-tab-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Reset filters
+            document.getElementById('netServiceType').value = 'codes';
+            document.getElementById('pkgFilter').style.display = 'none';
+            renderNetData();
+        }
+
+        function renderNetData() {
+            const type = document.getElementById('netServiceType').value;
+            const container = document.getElementById('netDataList');
+            const pkgFilter = document.getElementById('pkgFilter');
+            let html = '';
+
+            if(type === 'codes') {
+                pkgFilter.style.display = 'none';
+                netDB[curNet].codes.forEach(r => {
+                    html += `
+                    <div style="display:flex; justify-content:space-between; padding:12px; border-bottom:1px dashed #ccc;">
+                        <span>${r[0]}</span>
+                        <span style="font-family:monospace; font-weight:bold; direction:ltr">${r[1]}</span>
+                    </div>`;
+                });
+            } else {
+                // Handle Packages (Inet or Calls)
+                const category = type === 'inet' ? 'inet' : 'calls';
+                const packs = netDB[curNet][category];
+                
+                // Populate Sub-filter
+                pkgFilter.style.display = 'block';
+                let options = '<option value="all">الكل</option>';
+                Object.keys(packs).forEach(key => { options += `<option value="${key}">${key}</option>`; });
+                
+                // If this render was triggered by changing main type, reset sub-filter
+                if (event && event.target.id === 'netServiceType') pkgFilter.innerHTML = options; 
+
+                // Filter logic
+                const selectedSub = pkgFilter.value;
+                
+                Object.keys(packs).forEach(key => {
+                    if (selectedSub === 'all' || selectedSub === key) {
+                        packs[key].forEach(p => {
+                            html += `
+                            <div class="pkg-card">
+                                <div>
+                                    <h4 style="margin:0; font-size:1rem">${p.n} <small style="color:#666">(${key})</small></h4>
+                                    <div style="font-size:0.9rem; margin-top:5px; color:#555">${p.d}</div>
+                                </div>
+                                <div class="pkg-price">${p.p}</div>
+                            </div>`;
+                        });
+                    }
+                });
+            }
+            container.innerHTML = html;
+        }
+
+        function filterPkg() { renderNetData(); } // Re-render when sub-filter changes
+
+        renderNetData(); // Initial
+
+        // ================= 4. أدوات الفحص =================
+        const consoleEl = document.getElementById('testConsole');
+        const overlay = document.getElementById('testOverlay');
+        
+        function log(msg) {
+            consoleEl.style.display = 'block';
+            consoleEl.innerHTML += `> ${msg}<br>`;
+            consoleEl.scrollTop = consoleEl.scrollHeight;
+        }
+
+        function testScreen() {
+            alert("المس الشاشة للتنقل بين الألوان (Dead Pixel Test).");
+            const colors = ['#FF0000', '#00FF00', '#0000FF', '#FFFFFF', '#000000'];
+            let i = 0;
+            overlay.style.display = 'block';
+            overlay.style.backgroundColor = colors[0];
+            
+            overlay.onclick = function() {
+                i++;
+                if(i >= colors.length) {
+                    overlay.style.display = 'none';
+                    overlay.onclick = null;
+                    log("تم إنهاء اختبار الشاشة.");
+                } else {
+                    overlay.style.backgroundColor = colors[i];
+                }
+            }
+        }
+
+        function testTouch() {
+            log("اختبار اللمس: ارسم على الشاشة. انقر مرتين للخروج.");
+            overlay.style.display = 'block';
+            overlay.style.backgroundColor = 'rgba(255,255,255,0.95)';
+            overlay.innerHTML = '<canvas id="tCanvas" style="width:100%; height:100%"></canvas>';
+            
+            const canvas = document.getElementById('tCanvas');
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            const ctx = canvas.getContext('2d');
+            
+            canvas.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                const t = e.touches[0];
+                ctx.beginPath(); ctx.arc(t.clientX, t.clientY, 5, 0, 2*Math.PI);
+                ctx.fillStyle = 'red'; ctx.fill();
+            });
+            overlay.ondblclick = () => { overlay.style.display='none'; overlay.innerHTML=''; log("تم إنهاء اختبار اللمس."); };
+        }
+
+        function testAudio() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(440, audioCtx.currentTime);
+                oscillator.connect(audioCtx.destination);
+                oscillator.start();
+                log("تشغيل نغمة 440Hz...");
+                setTimeout(() => { oscillator.stop(); log("تم اختبار الصوت."); }, 2000);
+            } catch(e) { log("الصوت يحتاج تفاعل المستخدم."); }
+        }
+
+        function testVibrate() {
+            if(navigator.vibrate) { navigator.vibrate([200,100,200]); log("تم إرسال أمر الاهتزاز."); }
+            else log("الاهتزاز غير مدعوم.");
+        }
+
+        function testSensors() {
+            if(window.DeviceOrientationEvent) {
+                window.addEventListener('deviceorientation', function(e) {
+                    log(`Alpha:${Math.round(e.alpha)}, Beta:${Math.round(e.beta)}, Gamma:${Math.round(e.gamma)}`);
+                }, {once: true});
+                log("حرك الهاتف لاختبار المستشعرات...");
+            } else log("المستشعرات غير متاحة.");
+        }
+
+        function testCamera() {
+            log("طلب الكاميرا...");
+            navigator.mediaDevices.getUserMedia({video: true}).then(s => {
+                log("الكاميرا تعمل. (إغلاق بعد 3 ثواني)");
+                setTimeout(() => { s.getTracks().forEach(t => t.stop()); log("تم إغلاق الكاميرا."); }, 3000);
+            }).catch(e => log("فشل الكاميرا: " + e));
+        }
+
+        function testBattery() {
+            if(navigator.getBattery) navigator.getBattery().then(b => {
+                log(`البطارية: ${Math.round(b.level*100)}%, تشحن: ${b.charging?'نعم':'لا'}`);
+            });
+            else log("API البطارية محجوب.");
+        }
+
+        function deviceInfo() {
+            log(`UA: ${navigator.userAgent}`);
+            log(`Res: ${window.screen.width}x${window.screen.height}`);
+            log(`Cores: ${navigator.hardwareConcurrency || 'N/A'}`);
+        }
+    </script>
+</body>
+</html>
